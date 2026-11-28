@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --accent: #f5c542;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #070b1a;
+  color: #e5e7eb;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-sm font-medium text-slate-100 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-transparent bg-amber-400 text-slate-900 hover:bg-amber-300;
+  }
+  .btn-danger {
+    @apply border-red-400/40 text-red-300 hover:bg-red-500/15;
+  }
+  .input {
+    @apply w-full rounded-lg border border-white/15 bg-black/30 px-3 py-1.5 text-sm text-slate-100 outline-none focus:border-amber-400;
+  }
+  .card {
+    @apply rounded-xl border border-white/10 bg-white/[0.03] p-5;
+  }
+  .table th {
+    @apply border-b border-white/10 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-400;
+  }
+  .table td {
+    @apply border-b border-white/5 px-3 py-2 text-sm;
+  }
+}
+
+/* ---- 3D stage cards ---- */
+.stage-card {
+  box-sizing: border-box;
+  width: 120px;
+  height: 150px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--card) 70%, white);
+  background: color-mix(in srgb, var(--card) 22%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--card) 55%, transparent);
+  color: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px;
+  cursor: default;
+  user-select: none;
+  transition: background 0.4s, box-shadow 0.4s, border-color 0.4s;
+}
+.stage-card .c-code { position: absolute; top: 8px; right: 10px; font-size: 11px; opacity: 0.75; }
+.stage-card .c-name { font-size: 20px; font-weight: 700; line-height: 1.15; text-shadow: 0 0 10px color-mix(in srgb, var(--card) 90%, transparent); overflow-wrap: anywhere; }
+.stage-card .c-dept { margin-top: 8px; font-size: 11px; opacity: 0.8; }
+.stage-card.is-winner {
+  --card: var(--winner);
+  background: color-mix(in srgb, var(--winner) 45%, #000);
+  box-shadow: 0 0 40px var(--winner);
+  border-color: #fff;
+}
