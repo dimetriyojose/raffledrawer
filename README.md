@@ -2,6 +2,8 @@
 
 A 3D raffle / lottery app for live events. Participants appear as cards that form a spinning sphere; winners fly to the front with confetti. Inspired by [log-lottery](https://github.com/LOG1997/log-lottery) (MIT), rebuilt with React + Three.js.
 
+**Live app:** https://dimetriyojose.github.io/raffledrawer/ — deployed automatically from `main` by GitHub Actions. Each browser keeps its own data; use Settings → Export backup to move it between computers.
+
 ## Run
 
 ```
